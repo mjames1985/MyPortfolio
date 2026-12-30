@@ -1,0 +1,145 @@
+:root {
+  --bg: #ffffff;
+  --text: #1b2433;
+  --muted: #5a6577;
+  --accent: #1d4e89;
+  --line: #dde3ec;
+  --header: #12263f;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111722;
+    --text: #e7ebf2;
+    --muted: #a3aec0;
+    --accent: #8fbcf0;
+    --line: #2c374a;
+    --header: #1a2b45;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.65 "Segoe UI", system-ui, sans-serif;
+}
+
+header {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: 8px;
+  background: var(--header);
+  color: #ffffff;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.15;
+}
+
+.role {
+  margin: 0.5rem 0 1rem;
+  color: #b9d3f2;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+header p:last-child {
+  max-width: 38rem;
+  margin: 0;
+}
+
+h2 {
+  margin: 3rem 0 1.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+article {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+article:last-of-type {
+  border-bottom: 0;
+}
+
+article p {
+  margin: 0.5rem 0 0;
+}
+
+small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+h2 ~ p {
+  margin: 0.45rem 0;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@media print {
+  header {
+    padding: 0;
+    background: none;
+    color: #000000;
+  }
+
+  .role {
+    color: #000000;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+}
