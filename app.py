@@ -1,3 +1,8 @@
+import os
+from datetime import datetime, timedelta, timezone
+from dotenv import load_dotenv
+
+load_dotenv()
 from flask import Flask, render_template
 
 app = Flask(__name__)
@@ -51,8 +56,10 @@ PROFILE = {
 
 @app.route("/")
 def home():
-    return render_template("index.html", p=PROFILE)
-
+    now = datetime.now(timezone(timedelta(hours=8)))  # Philippine time
+    return render_template(
+        "index.html", p=PROFILE, now=now.strftime("%B %d, %Y, %I:%M %p")
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
